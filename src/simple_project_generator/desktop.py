@@ -17,9 +17,16 @@ def update_desktop_database(desktop_path):
     except FileNotFoundError:
         print("The command 'update-desktop-database' was not found. Verify that the package 'desktop-file-utils' is installed.")
 
-def create_desktop_file(desktop_path, overwrite=False, program_name=None, extras=""):
-
-    icon_path = resource_path('icons', 'logo.png')
+def create_desktop_file(desktop_path, 
+                        overwrite=False, 
+                        program_name=None, 
+                        extras="", 
+                        icon_path=None, 
+                        keywords="organizer;python;",
+                        categories="Education;ResearchTools;"):
+    
+    if icon_path is None:
+        icon_path = resource_path('icons', 'logo.png')
 
     if program_name is None:
         __program_name = about.__program_name__
@@ -36,8 +43,8 @@ Terminal=false
 Type=Application
 Icon={icon_path}
 StartupNotify=true
-Categories=Education;ResearchTools;
-Keywords=organizer;python;
+Categories={categories}
+Keywords={keywords}
 Encoding=UTF-8
 StartupWMClass={about.__package__}
 {extras}
