@@ -59,6 +59,8 @@ StartupWMClass={about.__package__}
         print(f"File {__program_name}.desktop created in {path}.")
         update_desktop_database(desktop_path)
     
+    return  path
+    
 def create_desktop_directory(   directory_name = "ResearchTools",
                                 long_name = "Scientific research",
                                 comment = "Tools for Writing and Research Support",
@@ -80,6 +82,8 @@ Icon={icon}
             f.write(desktop_entry)
         os.chmod(path, 0o755)
         print(f"File {path} created.")
+    
+    return path
     
 def create_desktop_menu(directory_name = "ResearchTools",
                         basename = "research-tools",
@@ -104,6 +108,8 @@ def create_desktop_menu(directory_name = "ResearchTools",
         with open(path, "w") as f:
             f.write(desktop_entry)
         print(f"File {path} created.")
+    
+    return path
 
 if __name__ == '__main__':
     create_desktop_menu()
